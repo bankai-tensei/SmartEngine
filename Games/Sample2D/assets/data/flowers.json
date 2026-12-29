@@ -1,0 +1,5 @@
+[
+  { "id": "daisy", "cost": 40, "range": 2.4, "seconds": 0.5, "damage": 1 },
+  { "id": "bluebell", "cost": 60, "range": 2.1, "seconds": 1.1, "damage": 1, "splash": 0.9, "slow": 0.45, "slowSeconds": 1.6 },
+  { "id": "sunflower", "cost": 110, "range": 3.4, "seconds": 1.6, "damage": 6, "splash": 1.0 }
+]

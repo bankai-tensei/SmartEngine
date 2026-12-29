@@ -1,0 +1,5 @@
+[
+  { "id": "wisp", "health": 5, "speed": 1.9, "stardust": 14, "light": 1 },
+  { "id": "cloak", "health": 20, "speed": 1.15, "stardust": 26, "light": 2 },
+  { "id": "giant", "health": 420, "speed": 0.8, "stardust": 90, "light": 6 }
+]

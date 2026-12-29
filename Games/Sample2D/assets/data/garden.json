@@ -1,0 +1,21 @@
+{
+  "rows": [
+    "################",
+    "#..............#",
+    "#............o.#",
+    "#...~~.........#",
+    "S...~~.........G",
+    "#..............#",
+    "#..o......~~...#",
+    "#.........~~...#",
+    "################"
+  ],
+  "stardust": 320,
+  "light": 10,
+  "waves": [
+    { "wait": 5, "shades": [{ "type": "wisp", "count": 6, "every": 0.7 }] },
+    { "wait": 2.5, "shades": [{ "type": "wisp", "count": 12, "every": 0.45 }, { "type": "cloak", "count": 4, "every": 1.0 }] },
+    { "wait": 2.5, "shades": [{ "type": "cloak", "count": 7, "every": 0.7 }, { "type": "wisp", "count": 20, "every": 0.3 }] },
+    { "wait": 3, "shades": [{ "type": "cloak", "count": 7, "every": 0.6 }, { "type": "giant", "count": 1, "every": 0.8 }, { "type": "wisp", "count": 24, "every": 0.3 }] }
+  ]
+}

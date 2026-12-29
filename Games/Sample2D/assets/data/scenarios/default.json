@@ -1,0 +1,8 @@
+{
+  "game": "sample2d",
+  "seed": 1,
+  "mode": "realTime",
+  "ticks": 300,
+  "setup": {},
+  "commands": []
+}

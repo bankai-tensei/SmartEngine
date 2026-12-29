@@ -53,7 +53,8 @@ Engine/
   Tests/       Engine 自身のテスト（xUnit）。層の分離の検査と Cli のテストを含む
     RuntimeCheck/  音・操作・メニュー・セーブ・水・アニメ調・画面効果を Godot の中で確かめる検証用ゲーム（起動アニメーションも）。verify.ps1 が一時フォルダにコピーして動かす
 Games/         エンジンの検証用サンプル。独立したゲームと同じ形（game.json, Core, View, Tests, assets）。バージョンは固定せず、常に手元のソースを使う
-  Sample/      2D
+  Sample/      2D。仕組みを確かめるための最小のもの
+  Sample2D/    2D のタワーディフェンス「星の花園」。経路探索と空間検索を Core で使う。絵は SVG と、SampleAnime の星名・草原を撮影した画像（assets/images/CREDITS.md）
   Sample3D/    3D アクション。衝突とジャンプは Core で計算する。models/ は 3D モデルの元
   SampleReal/  写実的な屋外の景色（夏の海辺の駅、一人称）。textures/ は質感の元、`photo_` で始まるテクスチャは Poly Haven（CC0、CREDITS.md）、assets/data/views.json は写真を撮る視点
   SampleAnime/ アニメ調の草原。主役は SmartEngine の看板キャラクター「星名（せな）」assets/models/sena.glb（表情の絵は faces/sena/）。身ぶりと表情は View/Sena.cs
@@ -61,7 +62,7 @@ tools/         verify / smart / pack / make-logo（エンジン開発用のス�
 README.md / README.ja.md        リポジトリの入口。英語と日本語は同じ内容にそろえる（CONTRIBUTING も同じ）
 THIRD_PARTY_NOTICES.md          他の人の素材と、AI で作った素材の一覧。素材を足したら、ここと、その隣の CREDITS.md に書く
 CHANGELOG.md                    バージョンごとの変更（英語）
-docs/images/   README の絵。サンプルの `smart verify` と `smart photo` の出力を縮めたもの
+docs/images/   README の絵。サンプルの `smart film` と `smart photo` の出力から作ったもの
 .github/       CI（ビルドとテストだけ。Godot での検証は手元の verify.ps1）、issue と PR の雛形
 ```
 Godot 本体・エクスポートテンプレート・配布用フォルダ（feed）は `%LOCALAPPDATA%\SmartEngine` に置き、全ゲームで共有する（環境変数 `SMARTENGINE_HOME` で変更可）。
@@ -120,6 +121,7 @@ pwsh tools/pack.ps1                               # パッケージを作って 
 - `smart pace --cold` は環境変数（`APPDATA`、`LOCALAPPDATA`、`__GL_SHADER_DISK_CACHE_PATH`）で空のキャッシュを使わせる。本物のキャッシュには触らない。D3D12 のドライバーのキャッシュは空にできない。
 - Sample3D の足場の大きさは `assets/data/pieces.json` にあり、Core の衝突とモデル生成の両方が読む。モデルは verify が作り直す。
 - Sample3D のステージや動きの数値を変えたら、`SAMPLE3D_RECORD` に `clear.json` の絶対パスを入れて `verify --skip-godot` を実行し、クリアの記録を取り直す（その回のテストは 1 件失敗する。環境変数を外してもう一度実行する）。
+- Sample2D の花・影・ウェーブの数値や庭の形を変えたら、同じように `SAMPLE2D_RECORD` に `clear.json` の絶対パスを入れて `verify --skip-godot` を実行し、記録を取り直す。
 - SampleReal の配置や時間の数値を変えたら、同じように `SAMPLEREAL_RECORD` に `visit.json` の絶対パスを入れて `verify --skip-godot` を実行し、記録を取り直す。
 - Runtime のシェーダーは C# の文字列で持つ（`.gdshader` は置かない）。Godot で動かすまで間違いに気づけないので、直したら `smart photo` を実行する。ゲームのシェーダーは `assets/shaders/*.gdshader` に置き、verify がコンパイルして調べる（`Shaders.cs`。描画なしの Godot でも間違いが行番号付きで出る）。
 - SDFGI はカメラから約 77 m で終わる。水のように後ろの絵を読む物は、その境目を拾って線が出る。`Water` は `WaterOptions.Sky` を渡すと空を自分で映し、環境光も自分で計算して避ける。

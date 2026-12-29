@@ -20,7 +20,7 @@ SmartEngine is licensed under the [MIT License](LICENSE). It includes the follow
 
 These are part of SmartEngine and under its license; this is how they were made.
 
-- Sena (星名), the character in `Games/SampleAnime`: her pictures with OpenAI's image generation, her parts in 3D with [Tripo](https://www.tripo3d.ai), put together and rigged with scripts of our own.
+- Sena (星名), the character in `Games/SampleAnime` and, as pictures taken of that model, in `Games/Sample2D`: her pictures with OpenAI's image generation, her parts in 3D with [Tripo](https://www.tripo3d.ai), put together and rigged with scripts of our own.
 - The run in `Engine/Runtime/HumanRun.cs`: curves taken from a movement generated with Tripo.
 
 ## Downloaded, not included

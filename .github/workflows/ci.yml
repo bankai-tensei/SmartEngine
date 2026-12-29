@@ -35,7 +35,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        game: [Sample, Sample3D, SampleReal, SampleAnime]
+        game: [Sample, Sample2D, Sample3D, SampleReal, SampleAnime]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-dotnet@v4
