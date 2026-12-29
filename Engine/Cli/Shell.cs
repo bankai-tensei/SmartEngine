@@ -34,16 +34,16 @@ internal static class Shell
         var lines = new List<string>();
         using var p = new Process { StartInfo = info };
         var closed = new CountdownEvent(2);
-        void OnLine(object _, DataReceivedEventArgs e)
+        // Threads of its own: those of the pool may all be busy for longer than the wait below.
+        void Read(StreamReader output) => new Thread(() =>
         {
-            if (e.Data == null) closed.Signal();
-            else lock (lines) lines.Add(e.Data);
-        }
-        p.OutputDataReceived += OnLine;
-        p.ErrorDataReceived += OnLine;
+            while (output.ReadLine() is { } line)
+                lock (lines) lines.Add(line);
+            closed.Signal();
+        }) { IsBackground = true }.Start();
         p.Start();
-        p.BeginOutputReadLine();
-        p.BeginErrorReadLine();
+        Read(p.StandardOutput);
+        Read(p.StandardError);
         bool exited = p.WaitForExit(timeoutSec * 1000);
         if (!exited) p.Kill(entireProcessTree: true);
         // Compiler servers started by dotnet can keep the pipes open: do not wait for them forever.

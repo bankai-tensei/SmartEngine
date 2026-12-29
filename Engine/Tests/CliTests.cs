@@ -188,4 +188,24 @@ public sealed class CliTests : IDisposable
     [InlineData(@"C:\a b\", @"""C:\a b\\""")]
     [InlineData("say \"hi\"", @"""say \""hi\""""")]
     public void CommandLineQuoting(string arg, string expected) => Assert.Equal(expected, Shell.Quote(arg));
+
+    /// <summary>On a busy computer the thread pool has no thread to spare for seconds. What a program wrote must not get lost then.</summary>
+    [Fact]
+    public void Capture_GetsTheOutput_WhenTheThreadPoolIsBusy()
+    {
+        using var done = new ManualResetEventSlim();
+        ThreadPool.GetMinThreads(out int threads, out _);
+        for (int i = 0; i < threads + 50; i++) ThreadPool.UnsafeQueueUserWorkItem(_ => done.Wait(), null);
+        try
+        {
+            var (code, lines) = Shell.Capture("cmd", ["/c", "echo hello"], Path.GetTempPath(), 30);
+            Assert.Equal(0, code);
+            Assert.Equal(["hello"], lines);
+        }
+        finally
+        {
+            done.Set();
+            Thread.Sleep(50); // the last of them still look at the event
+        }
+    }
 }
