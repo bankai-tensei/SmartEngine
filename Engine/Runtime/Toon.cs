@@ -258,6 +258,7 @@ public static class Toon
         uniform float hair_shadow = 0.0;
         uniform bool mended = false; // then the vertex colour does not multiply, it replaces the picture where its alpha is 1
         vec3 paint(vec3 picture, vec4 vertex) {
+            vertex = clamp(vertex, 0.0, 1.0); // with MSAA it runs past the rim of a triangle, and pow() of less than 0 is no number: a glowing white dot
             return mended ? mix(picture, pow(vertex.rgb, vec3(2.2)), vertex.a) : picture * vertex.rgb;
         }
         // Pieces of the face drawn anew (HumanFace), by uv2.
@@ -465,6 +466,7 @@ public static class Toon
         global uniform float smart_brightest;
         uniform bool mended = false; // then the vertex colour does not multiply, it replaces the picture where its alpha is 1
         vec3 paint(vec3 picture, vec4 vertex) {
+            vertex = clamp(vertex, 0.0, 1.0); // with MSAA it runs past the rim of a triangle, and pow() of less than 0 is no number: a glowing white dot
             return mended ? mix(picture, pow(vertex.rgb, vec3(2.2)), vertex.a) : picture * vertex.rgb;
         }
 

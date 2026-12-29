@@ -4,6 +4,10 @@ All notable changes to SmartEngine are recorded here. The format follows [Keep a
 
 ## [Unreleased]
 
+### Fixed
+
+- White dots that glowed for a moment on characters in the anime look when MSAA is on.
+
 ## [0.7.0] - 2026-12-29
 
 The first public version. Earlier versions were not published.
