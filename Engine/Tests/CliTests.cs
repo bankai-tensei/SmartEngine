@@ -193,7 +193,7 @@ public sealed class CliTests : IDisposable
     [Fact]
     public void Capture_GetsTheOutput_WhenTheThreadPoolIsBusy()
     {
-        using var done = new ManualResetEventSlim();
+        var done = new ManualResetEventSlim(); // not disposed: some of the work below may only start after the test
         ThreadPool.GetMinThreads(out int threads, out _);
         for (int i = 0; i < threads + 50; i++) ThreadPool.UnsafeQueueUserWorkItem(_ => done.Wait(), null);
         try
@@ -205,7 +205,6 @@ public sealed class CliTests : IDisposable
         finally
         {
             done.Set();
-            Thread.Sleep(50); // the last of them still look at the event
         }
     }
 }
