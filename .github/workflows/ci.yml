@@ -47,3 +47,13 @@ jobs:
           node-version: 24
       - run: ./tools/smart.ps1 verify --skip-godot --game Games/${{ matrix.game }}
         shell: pwsh
+
+  # The one check that branch protection requires.
+  ok:
+    if: always()
+    needs: [engine, games]
+    runs-on: ubuntu-latest
+    steps:
+      - if: needs.engine.result != 'success' || needs.games.result != 'success'
+        run: exit 1
+      - run: echo ok
