@@ -1,0 +1,8 @@
+{
+  "game": "__LOWER__",
+  "seed": 1,
+  "mode": "realTime",
+  "ticks": 30,
+  "setup": {},
+  "commands": []
+}

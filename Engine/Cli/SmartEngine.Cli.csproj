@@ -1,0 +1,42 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!--
+    The `smart` command: one .NET tool package that carries the whole engine (Core and TestKit assemblies, the
+    Godot-side sources, the modelling kit, the logo, the new-game template and the guides). A game pins one version of it in
+    .config/dotnet-tools.json. See ProjectFiles.cs for how a game is wired to the files shipped here.
+  -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <RollForward>Major</RollForward>
+    <RootNamespace>SmartEngine.Cli</RootNamespace>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <PackAsTool>true</PackAsTool>
+    <ToolCommandName>smart</ToolCommandName>
+    <PackageId>SmartEngine.Tool</PackageId>
+    <Description>SmartEngine: build, verify, run and export code-only Godot games.</Description>
+    <Authors>bankai-tensei</Authors>
+    <PackageLicenseExpression>MIT</PackageLicenseExpression>
+    <PackageProjectUrl>https://github.com/bankai-tensei/SmartEngine</PackageProjectUrl>
+    <RepositoryUrl>https://github.com/bankai-tensei/SmartEngine</RepositoryUrl>
+    <IncludeSourceRevisionInInformationalVersion>false</IncludeSourceRevisionInInformationalVersion>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+    <EnableDefaultNoneItems>false</EnableDefaultNoneItems>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="*.cs;Commands\*.cs" />
+    <Compile Include="..\Runtime\PaceReport.cs" LinkBase="Runtime" />
+    <InternalsVisibleTo Include="SmartEngine.Tests" />
+    <ProjectReference Include="..\Core\SmartEngine.Core.csproj" />
+    <ProjectReference Include="..\TestKit\SmartEngine.TestKit.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="..\Runtime\*.cs" Link="Runtime\%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="..\Modeling\**\*" Link="modeling\%(RecursiveDir)%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="..\Logo\**\*" Link="logo\%(RecursiveDir)%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="template\**\*" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="template3d\**\*" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="film.html" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="guide.md" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="..\..\LICENSE;..\..\THIRD_PARTY_NOTICES.md" Pack="true" PackagePath="" />
+  </ItemGroup>
+</Project>

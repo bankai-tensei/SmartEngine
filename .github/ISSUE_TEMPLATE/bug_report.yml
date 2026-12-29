@@ -1,0 +1,38 @@
+name: Bug report
+description: Something does not work as documented.
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened, and what did you expect?
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to make it happen
+      description: The commands you ran, one at a time, and the smallest game that shows the problem.
+    validations:
+      required: true
+  - type: textarea
+    id: output
+    attributes:
+      label: Output of the command
+      render: text
+  - type: input
+    id: version
+    attributes:
+      label: SmartEngine version (smart version)
+    validations:
+      required: true
+  - type: input
+    id: system
+    attributes:
+      label: Windows version, and GPU with its driver
+    validations:
+      required: true
+  - type: textarea
+    id: more
+    attributes:
+      label: Anything else (screenshots, logs from out/)

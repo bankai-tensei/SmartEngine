@@ -1,0 +1,12 @@
+[
+  { "id": "island_l", "size": [9, 1.2, 9] },
+  { "id": "island_m", "size": [6, 1.2, 6] },
+  { "id": "island_s", "size": [3.6, 1.2, 3.6] },
+  { "id": "bridge", "size": [2.4, 0.4, 6] },
+  { "id": "lift", "size": [3, 0.5, 3] },
+  { "id": "pillar", "size": [2, 4, 2] },
+  { "id": "mushroom", "size": [2, 1, 2], "standing": true, "bounce": 15.5 },
+  { "id": "crate", "size": [1.2, 1.2, 1.2], "standing": true },
+  { "id": "rock", "size": [1.6, 0.9, 1.4], "standing": true },
+  { "id": "tree", "size": [0.7, 3, 0.7], "standing": true }
+]

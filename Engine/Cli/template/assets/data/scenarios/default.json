@@ -1,0 +1,10 @@
+{
+  "game": "__LOWER__",
+  "seed": 1,
+  "mode": "turn",
+  "ticks": 0,
+  "setup": { "width": 12, "height": 8, "x": 1, "y": 1 },
+  "commands": [
+    { "tick": 0, "command": { "$type": "moveTo", "x": 8, "y": 5 } }
+  ]
+}

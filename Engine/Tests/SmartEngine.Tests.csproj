@@ -1,0 +1,24 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <IsPackable>false</IsPackable>
+    <RootNamespace>SmartEngine.Tests</RootNamespace>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.NET.Test.Sdk" Version="17.11.1" />
+    <PackageReference Include="xunit" Version="2.9.2" />
+    <PackageReference Include="xunit.runner.visualstudio" Version="2.8.2" />
+  </ItemGroup>
+  <ItemGroup>
+    <Using Include="Xunit" />
+    <!-- A game of its own, run by tools/verify.ps1. -->
+    <Compile Remove="RuntimeCheck/**" />
+    <!-- The one part of Runtime that can be tested without Godot. -->
+    <Compile Include="..\Runtime\Pace.cs" LinkBase="Runtime" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\Core\SmartEngine.Core.csproj" />
+    <ProjectReference Include="..\TestKit\SmartEngine.TestKit.csproj" />
+    <ProjectReference Include="..\Cli\SmartEngine.Cli.csproj" />
+  </ItemGroup>
+</Project>

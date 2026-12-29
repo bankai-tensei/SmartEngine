@@ -1,0 +1,8 @@
+{
+  "game": "sample3d",
+  "seed": 1,
+  "mode": "realTime",
+  "ticks": 24,
+  "setup": { "level": "garden", "start": [-1.2, 2.6, -9.6] },
+  "commands": []
+}

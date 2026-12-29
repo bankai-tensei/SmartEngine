@@ -1,0 +1,11 @@
+{
+  "game": "sampleanime", "seed": 1, "mode": "realTime", "ticks": 300, "setup": {},
+  "commands": [
+    { "tick": 10, "command": { "$type": "move", "direction": [0.5, -1]} },
+    { "tick": 70, "command": { "$type": "jump", "held": true} },
+    { "tick": 95, "command": { "$type": "jump", "held": false} },
+    { "tick": 140, "command": { "$type": "move", "direction": [-1, 0.1]} },
+    { "tick": 200, "command": { "$type": "move", "direction": [0.2, 1]} },
+    { "tick": 270, "command": { "$type": "move", "direction": [0, 0]} }
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "name": "Sample3D",
+  "title": "SmartEngine Sample 3D",
+  "window": { "width": 1280, "height": 720 },
+  "godot": {
+    "display/window/stretch/mode": "canvas_items",
+    "rendering/anti_aliasing/quality/msaa_3d": 2,
+    "rendering/lights_and_shadows/directional_shadow/soft_shadow_filter_quality": 3
+  }
+}

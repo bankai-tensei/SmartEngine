@@ -1,0 +1,1 @@
+{ "game": "samplereal", "seed": 1, "mode": "realTime", "ticks": 200, "setup": { "at": [4.6, 1, 2.6], "yaw": 0.15, "done": true, "train": 1160 }, "commands": [] }

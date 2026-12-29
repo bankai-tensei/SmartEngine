@@ -1,0 +1,14 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Helpers for game tests: scenario runner, determinism checks, fake spatial services. No test framework dependency. -->
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <RootNamespace>SmartEngine.TestKit</RootNamespace>
+    <!-- The .xml ships with the tool: it documents the API for whoever writes a game. -->
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <NoWarn>$(NoWarn);CS1591</NoWarn>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\Core\SmartEngine.Core.csproj" />
+  </ItemGroup>
+</Project>

@@ -1,0 +1,13 @@
+<Project>
+  <!--
+    Imported by every game's Godot csproj. Engine/Runtime is compiled as source into the game assembly, because
+    Godot only binds Node scripts that live in the game's own assembly. Rule: classes here must not derive from
+    GodotObject/Node; each game's Main node owns and drives them.
+  -->
+  <ItemGroup>
+    <Compile Include="$(MSBuildThisFileDirectory)**\*.cs" Exclude="$(MSBuildThisFileDirectory)obj\**;$(MSBuildThisFileDirectory)bin\**" Link="SmartEngine.Runtime\%(RecursiveDir)%(Filename)%(Extension)" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="$(MSBuildThisFileDirectory)..\Core\SmartEngine.Core.csproj" />
+  </ItemGroup>
+</Project>

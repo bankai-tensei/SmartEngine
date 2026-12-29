@@ -1,0 +1,2 @@
+- `sena.glb`: 星名（せな）。SmartEngine の看板キャラクター（オリジナル）。設定画と表情の絵は OpenAI の画像生成、3D は Tripo で部位ごとに作り、組み立てと骨入れは自作のスクリプトで行った。`sena_0.jpg` は Godot が中から取り出したテクスチャ。表情の絵は `faces/sena/`。どれもリポジトリと同じ MIT ライセンスで使える。
+- ほかの `.glb` は `models/meadow.mjs` から作ったもの。

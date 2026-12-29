@@ -1,0 +1,12 @@
+{
+  "game": "__LOWER__",
+  "seed": 1,
+  "mode": "realTime",
+  "ticks": 100,
+  "setup": {},
+  "commands": [
+    { "tick": 0, "command": { "$type": "move", "direction": [0, -1] } },
+    { "tick": 62, "command": { "$type": "jump", "held": true } },
+    { "tick": 84, "command": { "$type": "jump", "held": false } }
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "game": "sample3d",
+  "seed": 1,
+  "mode": "realTime",
+  "ticks": 66,
+  "setup": { "level": "garden" },
+  "commands": [
+    { "tick": 0, "command": { "$type": "move", "direction": [0, -1] } },
+    { "tick": 54, "command": { "$type": "jump", "held": true } }
+  ]
+}

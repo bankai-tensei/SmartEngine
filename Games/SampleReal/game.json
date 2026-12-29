@@ -1,0 +1,1 @@
+{ "name": "SampleReal", "title": "夏の駅", "window": { "width": 1600, "height": 900 }, "godot": { "display/window/stretch/mode": "canvas_items" } }

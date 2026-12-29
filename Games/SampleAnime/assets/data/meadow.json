@@ -1,0 +1,21 @@
+{
+  "start": [0, 0, 0],
+  "trees": [
+    { "model": "tree_a", "at": [7.5, 0, -7], "size": 1.15, "turn": 40 },
+    { "model": "tree_b", "at": [-11, 0, -13], "size": 1.0, "turn": 200 },
+    { "model": "tree_a", "at": [-16, 0, 4], "size": 1.25, "turn": 120 },
+    { "model": "tree_b", "at": [15, 0, 9], "size": 1.1, "turn": 300 },
+    { "model": "tree_a", "at": [22, 0, -14], "size": 0.95, "turn": 10 },
+    { "model": "tree_b", "at": [-26, 0, -9], "size": 1.2, "turn": 70 },
+    { "model": "tree_a", "at": [4, 0, 20], "size": 1.2, "turn": 250 },
+    { "model": "tree_b", "at": [-9, 0, 24], "size": 1.0, "turn": 33 }
+  ],
+  "rocks": [
+    { "model": "rock_a", "at": [-4.6, 0, -5.2], "size": 0.9, "turn": 20 },
+    { "model": "rock_b", "at": [-6.2, 0, -4.4], "size": 0.6, "turn": 140 },
+    { "model": "rock_c", "at": [12, 0, -21], "size": 1.7, "turn": 75 },
+    { "model": "rock_a", "at": [9.6, 0, -22], "size": 1.1, "turn": 210 },
+    { "model": "rock_c", "at": [-20, 0, -20], "size": 1.5, "turn": 310 },
+    { "model": "rock_b", "at": [5.4, 0, 6.5], "size": 0.8, "turn": 95 }
+  ]
+}

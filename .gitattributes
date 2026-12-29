@@ -1,0 +1,14 @@
+* text=auto
+*.png binary
+*.glb binary
+*.wav binary
+*.mp3 binary
+*.ogg binary
+*.m4a binary
+Engine/Modeling/three/** -text linguist-vendored
+*.ps1 text eol=crlf
+*.mp4 binary
+*.jpg binary
+*.webp binary
+*.hdr binary
+*.fbx binary

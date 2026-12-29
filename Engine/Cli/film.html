@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="ja">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title>__TITLE__</title>
+<style>
+  body { margin: 0; background: #16181d; color: #e8eaf0; font: 15px/1.5 system-ui, sans-serif; }
+  main { max-width: 1280px; margin: auto; padding: 14px; }
+  h1 { font-size: 17px; margin: 0 0 10px; }
+  #pair { display: flex; gap: 8px; }
+  #pair img { flex: 1; min-width: 0; width: 100%; border-radius: 6px; background: #000; }
+  #before { display: none; }
+  .compare #before { display: block; }
+  #bar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 10px 0; }
+  button { font: inherit; color: inherit; background: #2b2f3a; border: 0; border-radius: 6px; padding: 7px 14px; cursor: pointer; }
+  button:hover { background: #3a4050; }
+  button[aria-pressed=true] { background: #ffcc4d; color: #16181d; }
+  #seek { width: 100%; accent-color: #ffcc4d; margin: 0; }
+  #time { font-variant-numeric: tabular-nums; margin-left: auto; }
+  #marks { position: relative; height: 12px; }
+  #marks i { position: absolute; top: 2px; width: 3px; height: 9px; background: #ffcc4d; border-radius: 1px; }
+  #events { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+  #events button { padding: 3px 9px; font-size: 13px; }
+  .now { outline: 2px solid #ffcc4d; }
+  p { color: #9aa1b2; font-size: 13px; }
+</style>
+<main>
+  <h1>__TITLE__</h1>
+  <div id="pair"><img id="before" alt="1つ前のコマ"><img id="now" alt="今のコマ"></div>
+  <div id="marks"></div>
+  <input id="seek" type="range" min="0" value="0" aria-label="位置">
+  <div id="bar">
+    <button id="back" aria-label="1コマ戻る">◀ 1コマ</button><button id="play">再生</button><button id="next" aria-label="1コマ進む">1コマ ▶</button>
+    <button data-speed="0.25">1/4</button><button data-speed="0.5">1/2</button><button data-speed="1">等速</button>
+    <button id="compare" aria-pressed="false">前のコマと並べる</button>
+    <span id="time"></span>
+  </div>
+  <div id="events"></div>
+  <p>← → でコマ送り、スペースで再生。黄色い印は、ゲーム内の出来事があった場所です。</p>
+</main>
+<script>
+  const frames = __FRAMES__;
+  const $ = (id) => document.getElementById(id);
+  let at = 0, timer = 0, speed = 1;
+  const src = (f) => 'data:image/jpeg;base64,' + f.jpg;
+  const chips = [];
+  function show(i) {
+    at = Math.max(0, Math.min(frames.length - 1, i));
+    const f = frames[at];
+    $('now').src = src(f);
+    $('before').src = src(frames[Math.max(0, at - 1)]);
+    $('seek').value = at;
+    $('time').textContent = `${f.seconds.toFixed(2)} 秒　tick ${f.tick}　${at + 1} / ${frames.length}`;
+    for (const c of chips) c.classList.toggle('now', c.frame === at);
+  }
+  function stop() { clearTimeout(timer); timer = 0; $('play').textContent = '再生'; }
+  function step() {
+    if (at >= frames.length - 1) return stop();
+    show(at + 1);
+    wait();
+  }
+  function wait() {
+    const next = frames[at + 1];
+    timer = setTimeout(step, next ? (next.seconds - frames[at].seconds) * 1000 / speed : 0);
+  }
+  function toggle() {
+    if (timer) return stop();
+    if (at >= frames.length - 1) show(0);
+    $('play').textContent = '停止';
+    wait();
+  }
+  function setSpeed(v) {
+    speed = v;
+    document.querySelectorAll('[data-speed]').forEach((b) => b.setAttribute('aria-pressed', +b.dataset.speed === v));
+  }
+  $('seek').max = frames.length - 1;
+  $('seek').oninput = (e) => { stop(); show(+e.target.value); };
+  $('back').onclick = () => { stop(); show(at - 1); };
+  $('next').onclick = () => { stop(); show(at + 1); };
+  $('play').onclick = toggle;
+  $('compare').onclick = (e) => e.target.setAttribute('aria-pressed', $('pair').classList.toggle('compare'));
+  document.querySelectorAll('[data-speed]').forEach((b) => b.onclick = () => setSpeed(+b.dataset.speed));
+  document.onkeydown = (e) => {
+    if (e.target.id === 'seek' && e.key.startsWith('Arrow')) return;
+    if (e.key === 'ArrowLeft') $('back').click();
+    else if (e.key === 'ArrowRight') $('next').click();
+    else if (e.key === ' ') { e.preventDefault(); toggle(); }
+  };
+  frames.forEach((f, i) => {
+    if (!f.events.length) return;
+    const mark = document.createElement('i');
+    mark.style.left = `${100 * i / Math.max(1, frames.length - 1)}%`;
+    $('marks').append(mark);
+    const chip = document.createElement('button');
+    chip.textContent = `${f.seconds.toFixed(2)} ${f.events.join(', ')}`;
+    chip.frame = i;
+    chip.onclick = () => { stop(); show(i); };
+    chips.push(chip);
+    $('events').append(chip);
+  });
+  setSpeed(1);
+  show(0);
+</script>
+</html>

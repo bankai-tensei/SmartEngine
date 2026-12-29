@@ -1,0 +1,14 @@
+{
+  "game": "sampleanime", "seed": 1, "mode": "realTime", "ticks": 1550, "setup": { "facing": 172, "sun": 150, "camera": 1.5 },
+  "commands": [
+    { "tick": 70, "command": { "$type": "emote", "emote": "wave"} },
+    { "tick": 190, "command": { "$type": "emote", "emote": "talk"} },
+    { "tick": 360, "command": { "$type": "emote", "emote": "cheer"} },
+    { "tick": 530, "command": { "$type": "emote", "emote": "laugh"} },
+    { "tick": 700, "command": { "$type": "emote", "emote": "bow"} },
+    { "tick": 870, "command": { "$type": "emote", "emote": "think"} },
+    { "tick": 1040, "command": { "$type": "emote", "emote": "surprise"} },
+    { "tick": 1210, "command": { "$type": "emote", "emote": "sad"} },
+    { "tick": 1380, "command": { "$type": "emote", "emote": "angry"} }
+  ]
+}

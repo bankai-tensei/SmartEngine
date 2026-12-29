@@ -1,0 +1,10 @@
+.tools/
+.godot/
+bin/
+obj/
+out/
+node_modules/
+*.user
+.vs/
+.claude/worktrees/
+.claude/settings.local.json
